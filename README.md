@@ -106,6 +106,4 @@ Navigate to [http://127.0.0.1:5000](http://127.0.0.1:5000) in your web browser.
 - [ ] Migrate default database to PostgreSQL for production readiness.
 - [ ] Add user authentication and role-based access control (RBAC).
 
-## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
