@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Manual IoC Sweep</h1>
+    <p>Leverage AI to automatically generate and execute SIEM queries for specific Indicators of Compromise.</p>
+</div>
+
+<div class="sweep-container glass-panel">
+    <form id="sweep-form" class="modern-form">
+        <div class="form-group">
+            <label for="ioc-value">Indicator of Compromise (Value)</label>
+            <input type="text" id="ioc-value" name="ioc-value" placeholder="e.g., 185.15.247.140, malicious.com" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="ioc-type">IoC Type (Optional)</label>
+            <select id="ioc-type" name="ioc-type">
+                <option value="">Auto-detect</option>
+                <option value="IP">IP Address</option>
+                <option value="Domain">Domain</option>
+                <option value="Hash">File Hash (MD5/SHA256)</option>
+                <option value="URL">URL</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn-primary" id="sweep-btn">
+            <i class="fa-solid fa-bolt"></i> Run AI Sweep
+        </button>
+    </form>
+    
+    <div id="sweep-notification" class="notification hidden"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('sweep-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const value = document.getElementById('ioc-value').value;
+        const type = document.getElementById('ioc-type').value;
+        const btn = document.getElementById('sweep-btn');
+        const notif = document.getElementById('sweep-notification');
+        
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
+        
+        try {
+            const response = await fetch('/api/sweep', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ value, type })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                notif.className = 'notification success glass-panel';
+                notif.innerHTML = `<i class="fa-solid fa-check-circle"></i> Sweep initiated successfully. IoC ID: ${data.ioc_id}`;
+                document.getElementById('sweep-form').reset();
+            } else {
+                notif.className = 'notification error glass-panel';
+                notif.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Error: ${data.error}`;
+            }
+        } catch (err) {
+            notif.className = 'notification error glass-panel';
+            notif.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Network error occurred.`;
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-bolt"></i> Run AI Sweep';
+        }
+    });
+</script>
+{% endblock %}

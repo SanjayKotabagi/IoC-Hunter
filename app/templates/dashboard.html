@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Threat Intelligence Dashboard</h1>
+    <p>Real-time overview of automated sweeps and active threats.</p>
+</div>
+
+<div class="stats-grid" id="stats-container">
+    <!-- Populated via JS -->
+    <div class="stat-card glass-panel skeleton-loader"></div>
+    <div class="stat-card glass-panel skeleton-loader"></div>
+    <div class="stat-card glass-panel skeleton-loader"></div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="panel glass-panel">
+        <div class="panel-header">
+            <h2><i class="fa-solid fa-fire text-danger"></i> Active High-Risk Threats</h2>
+        </div>
+        <div class="panel-content">
+            <ul class="threat-list" id="recent-threats">
+                <!-- Populated via JS -->
+                <p class="loading-text">Loading threats...</p>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="panel glass-panel">
+        <div class="panel-header">
+            <h2><i class="fa-solid fa-robot text-primary"></i> AI Engine Status</h2>
+        </div>
+        <div class="panel-content ai-status">
+            <div class="status-item">
+                <span class="label">Groq Model:</span>
+                <span class="value badge badge-success">llama3-70b-8192</span>
+            </div>
+            <div class="status-item">
+                <span class="label">SIEM Connector:</span>
+                <span class="value badge badge-warning">Splunk (Mocked)</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Celery Workers:</span>
+                <span class="value badge badge-success">Online</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchDashboardStats();
+        // Refresh every 10 seconds
+        setInterval(fetchDashboardStats, 10000);
+    });
+</script>
+{% endblock %}

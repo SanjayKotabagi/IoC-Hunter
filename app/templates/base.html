@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoC Hunter - Automated Threat Intelligence</title>
+    <!-- Use Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-shield-halved brand-icon"></i>
+                <span>IoC Hunter</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="{{ 'active' if request.endpoint == 'web.dashboard' else '' }}"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="/ioc-sweep" class="{{ 'active' if request.endpoint == 'web.ioc_sweep' else '' }}"><i class="fa-solid fa-magnifying-glass-chart"></i> Manual Sweep</a></li>
+                <li><a href="/results" class="{{ 'active' if request.endpoint == 'web.results' else '' }}"><i class="fa-solid fa-list-check"></i> Sweep Results</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Quick search IoCs...">
+                </div>
+                <div class="user-profile">
+                    <div class="status-indicator"></div>
+                    <span>System Active</span>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
